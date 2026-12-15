@@ -97,7 +97,7 @@ class UlanziTC001Frontend(ThreadingActor, core.CoreListener):
                 self._playback.next()
             elif button == "click":
                 logger.info("Play/Pause button pressed")
-                state = self._playback.get_state().get()
+                state = self._playback.get_state().get()  # pyright: ignore[reportAttributeAccessIssue]
                 if state == core.PlaybackState.PLAYING:
                     self._playback.pause()
                 else:
@@ -136,7 +136,7 @@ class UlanziTC001Frontend(ThreadingActor, core.CoreListener):
                 "repeat": 0,
             }
         else:
-            state = self._playback.get_state().get()
+            state = self._playback.get_state().get()  # pyright: ignore[reportAttributeAccessIssue]
             artists = ", ".join(artist.name for artist in self.current_track.artists)
             title = self.current_track.name
             full_text = f"{artists} - {title}"
