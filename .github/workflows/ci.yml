@@ -41,12 +41,9 @@ jobs:
 
     name: ${{ matrix.name }}
     runs-on: ubuntu-24.04
-    container: ghcr.io/mopidy/ci:latest
 
     steps:
       - uses: actions/checkout@v4
-      - name: Fix home dir permissions to enable pip caching
-        run: chown -R root /github/home
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
