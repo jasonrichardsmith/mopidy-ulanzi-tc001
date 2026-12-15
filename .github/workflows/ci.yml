@@ -25,10 +25,10 @@ jobs:
           - name: "pytest (3.12)"
             python: "3.12"
             tox: "3.12"
+            coverage: true
           - name: "pytest (3.13)"
             python: "3.13"
             tox: "3.13"
-            coverage: true
           - name: "pyright"
             python: "3.13"
             tox: "pyright"
