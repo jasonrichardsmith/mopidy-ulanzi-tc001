@@ -1,0 +1,9 @@
+_commit: v2.1.1
+_src_path: gh:mopidy/cookiecutter-mopidy-ext
+author_email: github.com.maimed188@passmail.net
+author_full_name: Jason Smith
+dist_name: mopidy-ulanzi-tc001
+ext_name: ulanzi_tc001
+github_username: jasonrichardsmith
+short_description: Mopidy extension to display current song and control Mopidy from
+    Ulanzi TC001

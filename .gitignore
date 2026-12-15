@@ -1,0 +1,13 @@
+*.egg-info/
+/*.lock
+/.*_cache/
+/.coverage
+/.tox/
+/.venv/
+/build/
+/dist/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
