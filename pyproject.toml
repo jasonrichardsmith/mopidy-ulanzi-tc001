@@ -17,6 +17,7 @@ dependencies = [
     "mopidy >= 3.4.1",
     "paho-mqtt >= 1.6",
     "pykka >= 3.1.1",
+    "setuptools",
 ]
 
 [project.urls]
@@ -39,7 +40,7 @@ dev = [
     { include-group = "typing" },
 ]
 ruff = ["ruff"]
-tests = ["pytest", "pytest-cov", "setuptools"]
+tests = ["pytest", "pytest-cov"]
 typing = ["pyright"]
 
 
@@ -122,7 +123,6 @@ env_list = [
 package = "wheel"
 wheel_build_env = ".pkg"
 dependency_groups = ["tests"]
-deps = ["setuptools"]
 commands = [
     [
         "pytest",
