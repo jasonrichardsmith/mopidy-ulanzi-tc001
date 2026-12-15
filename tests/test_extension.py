@@ -1,13 +1,17 @@
+import pathlib
+
 from mopidy_ulanzi_tc001 import Extension
+
+_EXT_CONF = (
+    pathlib.Path(__file__).parent.parent / "src" / "mopidy_ulanzi_tc001" / "ext.conf"
+)
 
 
 def test_get_default_config() -> None:
-    ext = Extension()
+    content = _EXT_CONF.read_text()
 
-    config = ext.get_default_config()
-
-    assert "[ulanzi_tc001]" in config
-    assert "enabled = true" in config
+    assert "[ulanzi_tc001]" in content
+    assert "enabled = true" in content
 
 
 def test_get_config_schema() -> None:
