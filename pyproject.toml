@@ -39,7 +39,7 @@ dev = [
     { include-group = "typing" },
 ]
 ruff = ["ruff"]
-tests = ["pytest", "pytest-cov"]
+tests = ["pytest", "pytest-cov", "setuptools"]
 typing = ["pyright"]
 
 
