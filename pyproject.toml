@@ -83,6 +83,8 @@ ignore = [
     "D213",  # multi-line-summary-second-line
     "TD002", # missing-todo-author
     "TD003", # missing-todo-link
+    "CPY001", # missing-copyright-notice
+    "ANN401", # any-type — mopidy/paho callbacks use untyped signatures
     #
     # Conflicting with `ruff format`
     "COM812", # missing-trailing-comma
@@ -92,6 +94,7 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = [
     "ARG",  # flake8-unused-arguments
+    "ANN",  # flake8-annotations
     "D",    # pydocstyle
     "S101", # assert
 ]
@@ -119,6 +122,7 @@ env_list = [
 package = "wheel"
 wheel_build_env = ".pkg"
 dependency_groups = ["tests"]
+deps = ["setuptools"]
 commands = [
     [
         "pytest",
