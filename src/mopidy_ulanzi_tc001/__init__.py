@@ -65,6 +65,11 @@ class UlanziTC001Frontend(ThreadingActor, core.CoreListener):
         self.current_track: Any = None
         self.scroll_timer = None
 
+    @property
+    def _playback(self) -> core.PlaybackController:
+        assert self.core.playback is not None  # noqa: S101
+        return self.core.playback
+
     def on_mqtt_connect(
         self,
         client: mqtt.Client,
@@ -86,17 +91,17 @@ class UlanziTC001Frontend(ThreadingActor, core.CoreListener):
 
             if button == "left":
                 logger.info("Previous track button pressed")
-                self.core.playback.previous()
+                self._playback.previous()
             elif button == "right":
                 logger.info("Next track button pressed")
-                self.core.playback.next()
+                self._playback.next()
             elif button == "click":
                 logger.info("Play/Pause button pressed")
-                state = self.core.playback.get_state().get()
+                state = self._playback.get_state().get()
                 if state == core.PlaybackState.PLAYING:
-                    self.core.playback.pause()
+                    self._playback.pause()
                 else:
-                    self.core.playback.play()
+                    self._playback.play()
 
         except Exception:
             logger.exception("Error processing MQTT message")
@@ -131,7 +136,7 @@ class UlanziTC001Frontend(ThreadingActor, core.CoreListener):
                 "repeat": 0,
             }
         else:
-            state = self.core.playback.get_state().get()
+            state = self._playback.get_state().get()
             artists = ", ".join(artist.name for artist in self.current_track.artists)
             title = self.current_track.name
             full_text = f"{artists} - {title}"
