@@ -52,8 +52,12 @@ jobs:
       - run: python -m pip install tox
       - run: python -m tox -e ${{ matrix.tox }}
         if: ${{ ! matrix.coverage }}
+        env:
+          VIRTUALENV_EXTRA_PACKAGES: setuptools
       - run: python -m tox -e ${{ matrix.tox }} -- --cov-report=xml
         if: ${{ matrix.coverage }}
+        env:
+          VIRTUALENV_EXTRA_PACKAGES: setuptools
       - uses: codecov/codecov-action@v5
         if: ${{ matrix.coverage }}
         with:
