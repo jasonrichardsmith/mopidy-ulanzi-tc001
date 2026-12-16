@@ -10,6 +10,11 @@ import paho.mqtt.client as mqtt
 from mopidy import config, core, ext
 from pykka import ThreadingActor
 
+try:
+    from mopidy.types import PlaybackState
+except ImportError:
+    PlaybackState = core.PlaybackState  # type: ignore[attr-defined]  # mopidy 3
+
 logger = logging.getLogger(__name__)
 
 __version__ = version("mopidy-ulanzi-tc001")
@@ -98,7 +103,7 @@ class UlanziTC001Frontend(ThreadingActor, core.CoreListener):
             elif button == "click":
                 logger.info("Play/Pause button pressed")
                 state = self._playback.get_state().get()  # pyright: ignore[reportAttributeAccessIssue]
-                if state == core.PlaybackState.PLAYING:
+                if state == PlaybackState.PLAYING:
                     self._playback.pause()
                 else:
                     self._playback.play()
@@ -144,7 +149,7 @@ class UlanziTC001Frontend(ThreadingActor, core.CoreListener):
             payload = {
                 "text": full_text,
                 "rainbow": False,
-                "icon": "▶" if state == core.PlaybackState.PLAYING else "⏸",
+                "icon": "▶" if state == PlaybackState.PLAYING else "⏸",
                 "pushIcon": 2,
                 "duration": 0,
                 "sound": "",
