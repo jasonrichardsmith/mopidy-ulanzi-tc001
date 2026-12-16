@@ -204,11 +204,11 @@ class UlanziTC001Frontend(ThreadingActor, core.CoreListener):
         """Adjust volume by one step, update display, and schedule next tick."""
         direction = self._volume_direction[button]
         try:
-            current = self._mixer.get_volume().get()  # pyright: ignore[reportAttributeAccessIssue]
+            current = self._mixer.get_volume().get()  # pyright: ignore[reportAttributeAccessIssue,reportOptionalMemberAccess]
             if current is None:
                 return
             new_vol = max(0, min(100, current + direction * _VOLUME_STEP))
-            self._mixer.set_volume(new_vol)
+            self._mixer.set_volume(new_vol)  # pyright: ignore[reportArgumentType]
             self._send_volume_display(new_vol)
         except Exception:
             logger.exception("Error adjusting volume")
