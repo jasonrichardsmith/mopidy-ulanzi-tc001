@@ -131,7 +131,11 @@ commands = [
     ],
 ]
 
+[tool.tox.env."3.13"]
+system_site_packages = true
+
 [tool.tox.env.pyright]
+system_site_packages = true
 dependency_groups = ["typing"]
 commands = [["pyright", "{posargs:src}"]]
 
