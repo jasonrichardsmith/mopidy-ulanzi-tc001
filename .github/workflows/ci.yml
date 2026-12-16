@@ -29,9 +29,11 @@ jobs:
           - name: "pytest (3.13)"
             python: "3.13"
             tox: "3.13"
+            gstreamer: true
           - name: "pyright"
             python: "3.13"
             tox: "pyright"
+            gstreamer: true
           - name: "ruff check"
             python: "3.13"
             tox: "ruff-check"
@@ -44,6 +46,16 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+      - name: Install GStreamer and cairo system dependencies
+        if: ${{ matrix.gstreamer }}
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y \
+            libcairo2-dev \
+            libgirepository1.0-dev \
+            gstreamer1.0-plugins-base \
+            gstreamer1.0-plugins-good \
+            python3-gst-1.0
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}

@@ -14,9 +14,9 @@ classifiers = [
 ]
 dynamic = ["version"]
 dependencies = [
-    "mopidy >= 3.4.1, < 4",
+    "mopidy >= 3.4.1",
     "paho-mqtt >= 1.6",
-    "pykka >= 3.1.1, < 4",
+    "pykka >= 3.1.1",
 ]
 
 [project.urls]
