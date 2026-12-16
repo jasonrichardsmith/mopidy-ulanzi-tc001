@@ -4,24 +4,25 @@
 [![CI build status](https://img.shields.io/github/actions/workflow/status/jasonrichardsmith/mopidy-ulanzi-tc001/ci.yml)](https://github.com/jasonrichardsmith/mopidy-ulanzi-tc001/actions/workflows/ci.yml)
 [![Test coverage](https://img.shields.io/codecov/c/gh/jasonrichardsmith/mopidy-ulanzi-tc001)](https://codecov.io/gh/jasonrichardsmith/mopidy-ulanzi-tc001)
 
-Mopidy extension to display current song and control Mopidy from Ulanzi TC001
+Mopidy extension to display the current track on a Ulanzi TC001 smart clock and control playback from its buttons.
+
+
+## Requirements
+
+- A Ulanzi TC001 running the [AWTRIX](https://blueforcer.github.io/awtrix3/) firmware
+- An MQTT broker accessible by both Mopidy and the clock
 
 
 ## Installation
-
-Install by running:
 
 ```sh
 python3 -m pip install mopidy-ulanzi-tc001
 ```
 
-See https://mopidy.com/ext/ for alternative installation methods.
-
 
 ## Configuration
 
-Before starting Mopidy, you must add configuration for
-mopidy-ulanzi-tc001 to your Mopidy configuration file:
+Add the following to your Mopidy configuration file:
 
 ```ini
 [ulanzi_tc001]
@@ -32,6 +33,39 @@ mqtt_username =
 mqtt_password =
 mqtt_topic = awtrix/notify
 ```
+
+| Option | Default | Description |
+|---|---|---|
+| `mqtt_broker` | `localhost` | Hostname or IP of your MQTT broker |
+| `mqtt_port` | `1883` | Port of your MQTT broker |
+| `mqtt_username` | _(empty)_ | MQTT username, if your broker requires authentication |
+| `mqtt_password` | _(empty)_ | MQTT password, if your broker requires authentication |
+| `mqtt_topic` | `awtrix/notify` | The AWTRIX notify topic for your clock. Change the prefix (`awtrix`) if you have configured a custom device prefix in the AWTRIX settings. |
+
+
+## Usage
+
+### Display
+
+While a track is playing the clock shows the artist and title, scrolling if the
+text is too long to fit. A ▶ icon is shown while playing and ⏸ while paused.
+The display clears when playback stops.
+
+### Button controls
+
+| Button | Short press | Long press |
+|---|---|---|
+| Left | Previous track | Lower volume |
+| Right | Next track | Raise volume |
+| Middle | Play / Pause | — |
+
+A press held for more than 2 seconds becomes a long press. While the button is
+held the volume changes continuously in steps of 3%, updating the clock display
+as it goes. The clock shows the word **Volume** with a progress bar indicating
+the current level.
+
+Releasing the button stops the volume change. After 3 seconds of no volume
+activity the display returns to showing the current track.
 
 
 ## Project resources
@@ -45,13 +79,13 @@ mqtt_topic = awtrix/notify
 
 ### Set up development environment
 
-Clone the repo using, e.g. using [gh](https://cli.github.com/):
+Clone the repo using [gh](https://cli.github.com/):
 
 ```sh
 gh repo clone jasonrichardsmith/mopidy-ulanzi-tc001
 ```
 
-Enter the directory, and install dependencies using [uv](https://docs.astral.sh/uv/):
+Install dependencies using [uv](https://docs.astral.sh/uv/):
 
 ```sh
 cd mopidy-ulanzi-tc001/
@@ -60,69 +94,35 @@ uv sync
 
 ### Running tests
 
-To run all tests and linters in isolated environments, use
-[tox](https://tox.wiki/):
+Run all tests and linters in isolated environments:
 
 ```sh
 tox
 ```
 
-To only run tests, use [pytest](https://pytest.org/):
+Run only tests:
 
 ```sh
 pytest
 ```
 
-To format the code, use [ruff](https://docs.astral.sh/ruff/):
+Format the code:
 
 ```sh
 ruff format .
 ```
 
-To check for lints with ruff, run:
+Check for lints:
 
 ```sh
 ruff check .
 ```
 
-To check for type errors, use [pyright](https://microsoft.github.io/pyright/):
+Check for type errors:
 
 ```sh
 pyright .
 ```
-
-### Setup before first release
-
-Before the first release, you must [enable trusted publishing on
-PyPI](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
-so that the `release.yml` GitHub Action can create the PyPI project and publish
-releases to PyPI.
-
-When following the instructions linked above, use the following values in the
-form at PyPI:
-
-- Publisher: GitHub
-- PyPI project name: `mopidy-ulanzi-tc001`
-- Owner: `jasonrichardsmith`
-- Repository name: `mopidy-ulanzi-tc001`
-- Workflow name: `release.yml`
-- Environment name: `pypi` (must match environment name in `release.yml`)
-
-### Making a release
-
-To make a release to PyPI, go to the project's [GitHub releases
-page](https://github.com/jasonrichardsmith/mopidy-ulanzi-tc001/releases)
-and click the "Draft a new release" button.
-
-In the "choose a tag" dropdown, select the tag you want to release or create a
-new tag, e.g. `v0.1.0`. Add a title, e.g. `v0.1.0`, and a description of the changes.
-
-Decide if the release is a pre-release (alpha, beta, or release candidate) or
-should be marked as the latest release, and click "Publish release".
-
-Once the release is created, the `release.yml` GitHub Action will automatically
-build and publish the release to
-[PyPI](https://pypi.org/project/mopidy-ulanzi-tc001/).
 
 
 ## Credits
