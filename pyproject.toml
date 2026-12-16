@@ -14,9 +14,9 @@ classifiers = [
 ]
 dynamic = ["version"]
 dependencies = [
-    "mopidy >= 3.4.1, < 4",
+    "mopidy >= 3.4.1",
     "paho-mqtt >= 1.6",
-    "pykka >= 3.1.1, < 4",
+    "pykka >= 3.1.1",
 ]
 
 [project.urls]
@@ -131,7 +131,11 @@ commands = [
     ],
 ]
 
+[tool.tox.env."3.13"]
+system_site_packages = true
+
 [tool.tox.env.pyright]
+system_site_packages = true
 dependency_groups = ["typing"]
 commands = [["pyright", "{posargs:src}"]]
 
